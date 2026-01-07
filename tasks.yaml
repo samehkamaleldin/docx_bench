@@ -1,0 +1,1965 @@
+# DOCX Benchmark Task Definitions
+# Each category contains subcategories, each with 10 specific tasks
+# Task types: create, edit, extract, analyze, validate, convert
+
+version: "1.0"
+name: "DOCX Benchmark"
+description: "A comprehensive benchmark for evaluating LLM agents on DOCX document processing"
+
+categories:
+  # ===========================================================================
+  # CATEGORY 1: MULTIMODAL ELEMENTS
+  # ===========================================================================
+  - id: multimodal
+    name: "Multimodal Elements"
+    description: "Tasks involving images, shapes, charts, and other visual elements"
+    
+    subcategories:
+      - id: images
+        name: "Images"
+        description: "Inline and floating images within documents"
+        tasks:
+          - id: img_001
+            name: "Create document with inline image"
+            type: create
+            description: "Create a new DOCX with an inline image centered in the document"
+            difficulty: easy
+          - id: img_002
+            name: "Create document with multiple images"
+            type: create
+            description: "Create a DOCX with 3 images arranged vertically with captions"
+            difficulty: easy
+          - id: img_003
+            name: "Extract all images from document"
+            type: extract
+            description: "Extract all images from a DOCX and save as separate files"
+            difficulty: easy
+          - id: img_004
+            name: "Extract images with captions"
+            type: extract
+            description: "Extract all images along with their caption text"
+            difficulty: medium
+          - id: img_005
+            name: "Replace image in document"
+            type: edit
+            description: "Replace a specific image in the document with a new one"
+            difficulty: medium
+          - id: img_006
+            name: "Add alt text to images"
+            type: edit
+            description: "Add accessibility alt text to all images in a document"
+            difficulty: medium
+          - id: img_007
+            name: "Resize all images proportionally"
+            type: edit
+            description: "Resize all images in the document to 50% of original size"
+            difficulty: medium
+          - id: img_008
+            name: "Extract image positions"
+            type: extract
+            description: "Extract all images with their position relative to text (before/after paragraph X)"
+            difficulty: hard
+          - id: img_009
+            name: "Convert floating to inline images"
+            type: edit
+            description: "Convert all floating images to inline images"
+            difficulty: hard
+          - id: img_010
+            name: "Create document with text-wrapped image"
+            type: create
+            description: "Create a DOCX with an image that has tight text wrapping"
+            difficulty: hard
+
+      - id: shapes
+        name: "Shapes"
+        description: "Rectangles, arrows, callouts, and other drawing shapes"
+        tasks:
+          - id: shp_001
+            name: "Create document with basic shapes"
+            type: create
+            description: "Create a DOCX with rectangle, circle, and arrow shapes"
+            difficulty: easy
+          - id: shp_002
+            name: "Extract text from shapes"
+            type: extract
+            description: "Extract all text content from shapes in a document"
+            difficulty: medium
+          - id: shp_003
+            name: "Create flowchart with shapes"
+            type: create
+            description: "Create a simple flowchart using shapes and connectors"
+            difficulty: medium
+          - id: shp_004
+            name: "Count shapes by type"
+            type: analyze
+            description: "Count and categorize all shapes in a document by type"
+            difficulty: medium
+          - id: shp_005
+            name: "Edit shape colors"
+            type: edit
+            description: "Change the fill color of all rectangle shapes to blue"
+            difficulty: medium
+          - id: shp_006
+            name: "Create org chart with shapes"
+            type: create
+            description: "Create an organizational chart using shapes and lines"
+            difficulty: hard
+          - id: shp_007
+            name: "Extract shape hierarchy"
+            type: extract
+            description: "Extract the connected shape structure as a tree/graph"
+            difficulty: hard
+          - id: shp_008
+            name: "Add text to existing shapes"
+            type: edit
+            description: "Add specified text to each shape in a document"
+            difficulty: medium
+          - id: shp_009
+            name: "Group related shapes"
+            type: edit
+            description: "Group shapes that are within 1 inch of each other"
+            difficulty: hard
+          - id: shp_010
+            name: "Convert shapes to image"
+            type: convert
+            description: "Convert a group of shapes to a single image"
+            difficulty: expert
+
+      - id: smartart
+        name: "SmartArt"
+        description: "Diagrams, hierarchies, and process flows"
+        tasks:
+          - id: sma_001
+            name: "Create document with list SmartArt"
+            type: create
+            description: "Create a DOCX with a basic list SmartArt diagram"
+            difficulty: medium
+          - id: sma_002
+            name: "Create hierarchy SmartArt"
+            type: create
+            description: "Create a hierarchical org chart SmartArt"
+            difficulty: medium
+          - id: sma_003
+            name: "Extract SmartArt text"
+            type: extract
+            description: "Extract all text nodes from SmartArt diagrams"
+            difficulty: medium
+          - id: sma_004
+            name: "Identify SmartArt type"
+            type: analyze
+            description: "Identify the type/layout of SmartArt diagrams in document"
+            difficulty: medium
+          - id: sma_005
+            name: "Convert SmartArt to JSON"
+            type: convert
+            description: "Convert SmartArt hierarchy to structured JSON"
+            difficulty: hard
+          - id: sma_006
+            name: "Edit SmartArt text"
+            type: edit
+            description: "Update text in specific SmartArt nodes"
+            difficulty: hard
+          - id: sma_007
+            name: "Add node to SmartArt"
+            type: edit
+            description: "Add a new node to an existing SmartArt diagram"
+            difficulty: hard
+          - id: sma_008
+            name: "Create process flow SmartArt"
+            type: create
+            description: "Create a process flow diagram with 5 steps"
+            difficulty: medium
+          - id: sma_009
+            name: "Convert list to SmartArt"
+            type: convert
+            description: "Convert a bulleted list to a SmartArt diagram"
+            difficulty: hard
+          - id: sma_010
+            name: "Extract SmartArt structure"
+            type: extract
+            description: "Extract complete SmartArt structure including relationships"
+            difficulty: expert
+
+      - id: charts
+        name: "Charts"
+        description: "Embedded Excel charts and native Word charts"
+        tasks:
+          - id: cht_001
+            name: "Create document with bar chart"
+            type: create
+            description: "Create a DOCX with a simple bar chart from given data"
+            difficulty: medium
+          - id: cht_002
+            name: "Create document with pie chart"
+            type: create
+            description: "Create a DOCX with a pie chart showing percentages"
+            difficulty: medium
+          - id: cht_003
+            name: "Extract chart data"
+            type: extract
+            description: "Extract the underlying data from a chart as CSV/JSON"
+            difficulty: hard
+          - id: cht_004
+            name: "Identify chart type"
+            type: analyze
+            description: "Identify the type of each chart in a document"
+            difficulty: medium
+          - id: cht_005
+            name: "Update chart data"
+            type: edit
+            description: "Update the data values in an existing chart"
+            difficulty: hard
+          - id: cht_006
+            name: "Change chart type"
+            type: edit
+            description: "Convert a bar chart to a line chart"
+            difficulty: hard
+          - id: cht_007
+            name: "Extract chart title and labels"
+            type: extract
+            description: "Extract chart title, axis labels, and legend text"
+            difficulty: medium
+          - id: cht_008
+            name: "Create multi-series chart"
+            type: create
+            description: "Create a chart with multiple data series"
+            difficulty: hard
+          - id: cht_009
+            name: "Add chart to existing document"
+            type: edit
+            description: "Insert a new chart into an existing document"
+            difficulty: hard
+          - id: cht_010
+            name: "Convert chart to table"
+            type: convert
+            description: "Convert a chart's data to a formatted table"
+            difficulty: hard
+
+      - id: equations
+        name: "Equations"
+        description: "Mathematical equations in OMML format"
+        tasks:
+          - id: eqn_001
+            name: "Create document with simple equation"
+            type: create
+            description: "Create a DOCX with a simple mathematical equation (e.g., quadratic formula)"
+            difficulty: medium
+          - id: eqn_002
+            name: "Extract equations as LaTeX"
+            type: extract
+            description: "Extract all equations and convert to LaTeX format"
+            difficulty: hard
+          - id: eqn_003
+            name: "Count equations in document"
+            type: analyze
+            description: "Count the number of equations in a document"
+            difficulty: easy
+          - id: eqn_004
+            name: "Create document with matrix"
+            type: create
+            description: "Create a DOCX with a 3x3 matrix equation"
+            difficulty: hard
+          - id: eqn_005
+            name: "Create document with integral"
+            type: create
+            description: "Create a DOCX with a definite integral equation"
+            difficulty: hard
+          - id: eqn_006
+            name: "Extract equation variables"
+            type: extract
+            description: "Extract all variables used in equations"
+            difficulty: hard
+          - id: eqn_007
+            name: "Insert equation from LaTeX"
+            type: create
+            description: "Create equation in DOCX from LaTeX input"
+            difficulty: hard
+          - id: eqn_008
+            name: "Number equations automatically"
+            type: edit
+            description: "Add equation numbers to all equations in document"
+            difficulty: hard
+          - id: eqn_009
+            name: "Create inline equation"
+            type: create
+            description: "Create a document with inline equation within text"
+            difficulty: medium
+          - id: eqn_010
+            name: "Extract equation as MathML"
+            type: extract
+            description: "Extract equations in MathML format"
+            difficulty: expert
+
+  # ===========================================================================
+  # CATEGORY 2: FORMATTING & STYLES
+  # ===========================================================================
+  - id: formatting
+    name: "Formatting & Styles"
+    description: "Tasks involving text formatting, paragraph styles, and document themes"
+
+    subcategories:
+      - id: character_styles
+        name: "Character Styles"
+        description: "Bold, italic, fonts, colors, highlighting"
+        tasks:
+          - id: chr_001
+            name: "Create document with bold text"
+            type: create
+            description: "Create a DOCX with specific words in bold"
+            difficulty: easy
+          - id: chr_002
+            name: "Extract highlighted text"
+            type: extract
+            description: "Extract all yellow-highlighted text from document"
+            difficulty: easy
+          - id: chr_003
+            name: "Apply bold to keywords"
+            type: edit
+            description: "Make all occurrences of specified keywords bold"
+            difficulty: medium
+          - id: chr_004
+            name: "Extract text by color"
+            type: extract
+            description: "Extract all text that is colored red"
+            difficulty: medium
+          - id: chr_005
+            name: "Change font throughout document"
+            type: edit
+            description: "Change all text from Arial to Times New Roman"
+            difficulty: medium
+          - id: chr_006
+            name: "Create document with mixed formatting"
+            type: create
+            description: "Create a DOCX with bold, italic, underline, and strikethrough"
+            difficulty: easy
+          - id: chr_007
+            name: "Remove all formatting"
+            type: edit
+            description: "Remove all character formatting, leaving plain text"
+            difficulty: medium
+          - id: chr_008
+            name: "Extract formatting map"
+            type: extract
+            description: "Create a map of all text with their formatting attributes"
+            difficulty: hard
+          - id: chr_009
+            name: "Apply highlight to search results"
+            type: edit
+            description: "Highlight all occurrences of a search term"
+            difficulty: medium
+          - id: chr_010
+            name: "Analyze font usage"
+            type: analyze
+            description: "List all fonts used in document with frequency"
+            difficulty: medium
+
+      - id: paragraph_styles
+        name: "Paragraph Styles"
+        description: "Headings, normal text, quotes, and custom styles"
+        tasks:
+          - id: par_001
+            name: "Create document with headings"
+            type: create
+            description: "Create a DOCX with Heading 1, 2, and 3 styles"
+            difficulty: easy
+          - id: par_002
+            name: "Extract document outline"
+            type: extract
+            description: "Extract heading hierarchy as nested structure"
+            difficulty: medium
+          - id: par_003
+            name: "Apply heading styles"
+            type: edit
+            description: "Convert lines starting with # to appropriate heading styles"
+            difficulty: medium
+          - id: par_004
+            name: "Create custom style"
+            type: create
+            description: "Create a document with a custom paragraph style"
+            difficulty: hard
+          - id: par_005
+            name: "Analyze style usage"
+            type: analyze
+            description: "Report all paragraph styles used and their frequency"
+            difficulty: medium
+          - id: par_006
+            name: "Fix inconsistent styles"
+            type: edit
+            description: "Normalize all headings to use proper heading styles"
+            difficulty: hard
+          - id: par_007
+            name: "Create block quote"
+            type: create
+            description: "Create a document with styled block quotes"
+            difficulty: easy
+          - id: par_008
+            name: "Extract text by style"
+            type: extract
+            description: "Extract all paragraphs with 'Heading 1' style"
+            difficulty: easy
+          - id: par_009
+            name: "Demote all headings"
+            type: edit
+            description: "Change all Heading 1 to Heading 2, Heading 2 to Heading 3, etc."
+            difficulty: medium
+          - id: par_010
+            name: "Create style-based template"
+            type: create
+            description: "Create a template with predefined custom styles"
+            difficulty: hard
+
+      - id: lists
+        name: "Lists"
+        description: "Bulleted, numbered, and multi-level lists"
+        tasks:
+          - id: lst_001
+            name: "Create bulleted list"
+            type: create
+            description: "Create a DOCX with a simple bulleted list"
+            difficulty: easy
+          - id: lst_002
+            name: "Create numbered list"
+            type: create
+            description: "Create a DOCX with a numbered list"
+            difficulty: easy
+          - id: lst_003
+            name: "Create multi-level list"
+            type: create
+            description: "Create a DOCX with nested multi-level list"
+            difficulty: medium
+          - id: lst_004
+            name: "Extract list structure"
+            type: extract
+            description: "Extract lists as nested JSON structure"
+            difficulty: medium
+          - id: lst_005
+            name: "Convert bullets to numbers"
+            type: edit
+            description: "Convert all bulleted lists to numbered lists"
+            difficulty: medium
+          - id: lst_006
+            name: "Flatten nested list"
+            type: edit
+            description: "Convert multi-level list to single-level"
+            difficulty: medium
+          - id: lst_007
+            name: "Create list with custom bullets"
+            type: create
+            description: "Create a list with custom bullet characters"
+            difficulty: hard
+          - id: lst_008
+            name: "Continue list numbering"
+            type: edit
+            description: "Fix broken list numbering to continue properly"
+            difficulty: hard
+          - id: lst_009
+            name: "Extract all lists"
+            type: extract
+            description: "Extract all lists from document with their types"
+            difficulty: medium
+          - id: lst_010
+            name: "Create legal numbering"
+            type: create
+            description: "Create a list with legal numbering (1.1, 1.2, 1.2.1)"
+            difficulty: hard
+
+      - id: themes
+        name: "Themes & Branding"
+        description: "Document themes, colors, and fonts"
+        tasks:
+          - id: thm_001
+            name: "Apply document theme"
+            type: edit
+            description: "Apply a specific Office theme to document"
+            difficulty: medium
+          - id: thm_002
+            name: "Extract theme colors"
+            type: extract
+            description: "Extract the theme color palette from document"
+            difficulty: medium
+          - id: thm_003
+            name: "Create branded document"
+            type: create
+            description: "Create a document with custom brand colors"
+            difficulty: hard
+          - id: thm_004
+            name: "Identify theme name"
+            type: analyze
+            description: "Identify the theme applied to a document"
+            difficulty: medium
+          - id: thm_005
+            name: "Change theme fonts"
+            type: edit
+            description: "Update theme heading and body fonts"
+            difficulty: hard
+          - id: thm_006
+            name: "Extract theme fonts"
+            type: extract
+            description: "Extract the theme font definitions"
+            difficulty: medium
+          - id: thm_007
+            name: "Create custom theme"
+            type: create
+            description: "Create a document with entirely custom theme"
+            difficulty: expert
+          - id: thm_008
+            name: "Apply accent colors"
+            type: edit
+            description: "Apply theme accent colors to specific elements"
+            difficulty: hard
+          - id: thm_009
+            name: "Compare document themes"
+            type: analyze
+            description: "Compare themes between two documents"
+            difficulty: hard
+          - id: thm_010
+            name: "Reset to default theme"
+            type: edit
+            description: "Remove custom theme and apply default"
+            difficulty: medium
+
+      - id: typography
+        name: "Special Typography"
+        description: "Drop caps, line numbers, text direction, and special text formatting"
+        tasks:
+          - id: typ_001
+            name: "Create document with drop cap"
+            type: create
+            description: "Create a DOCX with a drop cap at the beginning of a paragraph"
+            difficulty: medium
+          - id: typ_002
+            name: "Add line numbers"
+            type: edit
+            description: "Add line numbers to document margins"
+            difficulty: medium
+          - id: typ_003
+            name: "Create RTL document"
+            type: create
+            description: "Create a document with right-to-left text direction"
+            difficulty: hard
+          - id: typ_004
+            name: "Extract line numbers"
+            type: extract
+            description: "Detect if document has line numbering enabled"
+            difficulty: easy
+          - id: typ_005
+            name: "Create vertical text"
+            type: create
+            description: "Create text box with vertical text orientation"
+            difficulty: hard
+          - id: typ_006
+            name: "Add non-breaking spaces"
+            type: edit
+            description: "Replace regular spaces with non-breaking spaces between specific words"
+            difficulty: medium
+          - id: typ_007
+            name: "Create hanging indent"
+            type: create
+            description: "Create paragraph with hanging indent formatting"
+            difficulty: medium
+          - id: typ_008
+            name: "Extract text direction"
+            type: extract
+            description: "Identify text direction (LTR/RTL) for all paragraphs"
+            difficulty: medium
+          - id: typ_009
+            name: "Add soft hyphens"
+            type: edit
+            description: "Insert soft hyphens in long words for better line breaking"
+            difficulty: hard
+          - id: typ_010
+            name: "Create mixed direction document"
+            type: create
+            description: "Create document with both LTR and RTL text sections"
+            difficulty: expert
+
+  # ===========================================================================
+  # CATEGORY 3: SMART FIELDS & REFERENCES
+  # ===========================================================================
+  - id: smart_fields
+    name: "Smart Fields & References"
+    description: "Tasks involving dynamic content, references, and computed fields"
+
+    subcategories:
+      - id: toc
+        name: "Table of Contents"
+        description: "Auto-generated and custom tables of contents"
+        tasks:
+          - id: toc_001
+            name: "Create document with TOC"
+            type: create
+            description: "Create a DOCX with auto-generated table of contents"
+            difficulty: medium
+          - id: toc_002
+            name: "Extract TOC structure"
+            type: extract
+            description: "Extract TOC entries with page numbers"
+            difficulty: medium
+          - id: toc_003
+            name: "Validate TOC accuracy"
+            type: validate
+            description: "Check if TOC entries match actual headings"
+            difficulty: hard
+          - id: toc_004
+            name: "Update TOC"
+            type: edit
+            description: "Refresh/update table of contents"
+            difficulty: medium
+          - id: toc_005
+            name: "Create custom TOC"
+            type: create
+            description: "Create TOC with specific heading levels only"
+            difficulty: hard
+          - id: toc_006
+            name: "Add TOC to existing document"
+            type: edit
+            description: "Insert TOC at beginning of document"
+            difficulty: medium
+          - id: toc_007
+            name: "Create table of figures"
+            type: create
+            description: "Create a table of figures/tables"
+            difficulty: hard
+          - id: toc_008
+            name: "Extract TOC discrepancies"
+            type: analyze
+            description: "Find headings missing from TOC"
+            difficulty: hard
+          - id: toc_009
+            name: "Style TOC entries"
+            type: edit
+            description: "Apply custom formatting to TOC"
+            difficulty: hard
+          - id: toc_010
+            name: "Create multiple TOCs"
+            type: create
+            description: "Create separate TOCs for different sections"
+            difficulty: expert
+
+      - id: cross_references
+        name: "Cross-References"
+        description: "References to figures, tables, headings, and bookmarks"
+        tasks:
+          - id: xrf_001
+            name: "Create figure with cross-reference"
+            type: create
+            description: "Create document with figure and reference to it"
+            difficulty: medium
+          - id: xrf_002
+            name: "Extract all cross-references"
+            type: extract
+            description: "List all cross-references and their targets"
+            difficulty: medium
+          - id: xrf_003
+            name: "Validate cross-references"
+            type: validate
+            description: "Find broken or invalid cross-references"
+            difficulty: hard
+          - id: xrf_004
+            name: "Create table cross-reference"
+            type: create
+            description: "Create document with table reference"
+            difficulty: medium
+          - id: xrf_005
+            name: "Update cross-reference numbers"
+            type: edit
+            description: "Update all cross-reference fields"
+            difficulty: medium
+          - id: xrf_006
+            name: "Add bookmark"
+            type: edit
+            description: "Add a bookmark to a specific location"
+            difficulty: medium
+          - id: xrf_007
+            name: "Create heading cross-reference"
+            type: create
+            description: "Reference a heading by its text or number"
+            difficulty: medium
+          - id: xrf_008
+            name: "Extract bookmark locations"
+            type: extract
+            description: "List all bookmarks with their positions"
+            difficulty: medium
+          - id: xrf_009
+            name: "Fix broken references"
+            type: edit
+            description: "Repair or remove broken cross-references"
+            difficulty: hard
+          - id: xrf_010
+            name: "Create complex reference system"
+            type: create
+            description: "Create document with figures, tables, and cross-refs"
+            difficulty: hard
+
+      - id: citations
+        name: "Citations & Bibliography"
+        description: "Academic citations and reference management"
+        tasks:
+          - id: cit_001
+            name: "Create document with citations"
+            type: create
+            description: "Create DOCX with in-text citations"
+            difficulty: hard
+          - id: cit_002
+            name: "Extract all citations"
+            type: extract
+            description: "Extract all citations as structured data"
+            difficulty: hard
+          - id: cit_003
+            name: "Add bibliography"
+            type: edit
+            description: "Generate bibliography from citations"
+            difficulty: hard
+          - id: cit_004
+            name: "Change citation style"
+            type: edit
+            description: "Convert citations from APA to MLA format"
+            difficulty: expert
+          - id: cit_005
+            name: "Count citations"
+            type: analyze
+            description: "Count unique citations in document"
+            difficulty: medium
+          - id: cit_006
+            name: "Validate citations"
+            type: validate
+            description: "Check all citations have bibliography entries"
+            difficulty: hard
+          - id: cit_007
+            name: "Extract bibliography"
+            type: extract
+            description: "Extract bibliography entries as structured data"
+            difficulty: hard
+          - id: cit_008
+            name: "Add citation to existing document"
+            type: edit
+            description: "Insert a new citation at specified location"
+            difficulty: hard
+          - id: cit_009
+            name: "Sort bibliography"
+            type: edit
+            description: "Sort bibliography alphabetically by author"
+            difficulty: hard
+          - id: cit_010
+            name: "Convert citations to plain text"
+            type: convert
+            description: "Convert field citations to static text"
+            difficulty: medium
+
+      - id: footnotes
+        name: "Footnotes & Endnotes"
+        description: "Document notes and references"
+        tasks:
+          - id: ftn_001
+            name: "Create document with footnotes"
+            type: create
+            description: "Create DOCX with footnotes at bottom of page"
+            difficulty: medium
+          - id: ftn_002
+            name: "Extract footnotes"
+            type: extract
+            description: "Extract all footnotes with their reference locations"
+            difficulty: medium
+          - id: ftn_003
+            name: "Convert footnotes to endnotes"
+            type: edit
+            description: "Move all footnotes to end of document"
+            difficulty: hard
+          - id: ftn_004
+            name: "Add footnote to existing document"
+            type: edit
+            description: "Insert footnote at specified location"
+            difficulty: medium
+          - id: ftn_005
+            name: "Create document with endnotes"
+            type: create
+            description: "Create DOCX with endnotes"
+            difficulty: medium
+          - id: ftn_006
+            name: "Count footnotes"
+            type: analyze
+            description: "Count total footnotes and endnotes"
+            difficulty: easy
+          - id: ftn_007
+            name: "Extract footnote numbers"
+            type: extract
+            description: "Map footnote numbers to their content"
+            difficulty: medium
+          - id: ftn_008
+            name: "Renumber footnotes"
+            type: edit
+            description: "Restart footnote numbering in each section"
+            difficulty: hard
+          - id: ftn_009
+            name: "Delete specific footnote"
+            type: edit
+            description: "Remove a footnote and its reference"
+            difficulty: medium
+          - id: ftn_010
+            name: "Create custom footnote marks"
+            type: create
+            description: "Create footnotes with custom symbols"
+            difficulty: hard
+
+      - id: hyperlinks
+        name: "Hyperlinks"
+        description: "Internal and external links"
+        tasks:
+          - id: lnk_001
+            name: "Create document with hyperlinks"
+            type: create
+            description: "Create DOCX with external URL links"
+            difficulty: easy
+          - id: lnk_002
+            name: "Extract all hyperlinks"
+            type: extract
+            description: "Extract all links with their display text"
+            difficulty: easy
+          - id: lnk_003
+            name: "Validate hyperlinks"
+            type: validate
+            description: "Check all external links are accessible"
+            difficulty: hard
+          - id: lnk_004
+            name: "Create internal link"
+            type: create
+            description: "Create link to bookmark within document"
+            difficulty: medium
+          - id: lnk_005
+            name: "Remove all hyperlinks"
+            type: edit
+            description: "Remove links but keep display text"
+            difficulty: medium
+          - id: lnk_006
+            name: "Update link URLs"
+            type: edit
+            description: "Change base URL for all links"
+            difficulty: medium
+          - id: lnk_007
+            name: "Create mailto link"
+            type: create
+            description: "Create email links in document"
+            difficulty: easy
+          - id: lnk_008
+            name: "Find broken internal links"
+            type: validate
+            description: "Identify internal links to missing bookmarks"
+            difficulty: hard
+          - id: lnk_009
+            name: "Convert URLs to hyperlinks"
+            type: edit
+            description: "Make plain text URLs into clickable links"
+            difficulty: medium
+          - id: lnk_010
+            name: "Extract link statistics"
+            type: analyze
+            description: "Categorize links by type (http, mailto, internal)"
+            difficulty: medium
+
+  # ===========================================================================
+  # CATEGORY 4: DOCUMENT STRUCTURE
+  # ===========================================================================
+  - id: structure
+    name: "Document Structure"
+    description: "Tasks involving sections, headers, footers, and page layout"
+
+    subcategories:
+      - id: sections
+        name: "Sections"
+        description: "Document sections and section breaks"
+        tasks:
+          - id: sec_001
+            name: "Create multi-section document"
+            type: create
+            description: "Create DOCX with multiple sections"
+            difficulty: medium
+          - id: sec_002
+            name: "Extract section boundaries"
+            type: extract
+            description: "Identify where each section starts and ends"
+            difficulty: medium
+          - id: sec_003
+            name: "Insert section break"
+            type: edit
+            description: "Add section break at specified location"
+            difficulty: medium
+          - id: sec_004
+            name: "Create landscape section"
+            type: create
+            description: "Create document with one landscape section"
+            difficulty: medium
+          - id: sec_005
+            name: "Extract section properties"
+            type: extract
+            description: "Extract settings for each section (margins, orientation)"
+            difficulty: medium
+          - id: sec_006
+            name: "Merge sections"
+            type: edit
+            description: "Remove section break between two sections"
+            difficulty: medium
+          - id: sec_007
+            name: "Count sections"
+            type: analyze
+            description: "Count total sections in document"
+            difficulty: easy
+          - id: sec_008
+            name: "Create continuous section break"
+            type: create
+            description: "Create document with continuous section breaks"
+            difficulty: medium
+          - id: sec_009
+            name: "Apply different margins per section"
+            type: edit
+            description: "Set different margins for each section"
+            difficulty: hard
+          - id: sec_010
+            name: "Create document with columns"
+            type: create
+            description: "Create section with two-column layout"
+            difficulty: medium
+
+      - id: headers_footers
+        name: "Headers & Footers"
+        description: "Page headers and footers"
+        tasks:
+          - id: hdr_001
+            name: "Create document with header"
+            type: create
+            description: "Create DOCX with simple header on all pages"
+            difficulty: easy
+          - id: hdr_002
+            name: "Create document with footer"
+            type: create
+            description: "Create DOCX with page numbers in footer"
+            difficulty: easy
+          - id: hdr_003
+            name: "Extract header content"
+            type: extract
+            description: "Extract all header text from document"
+            difficulty: medium
+          - id: hdr_004
+            name: "Create different first page header"
+            type: create
+            description: "Create document with different first page header"
+            difficulty: medium
+          - id: hdr_005
+            name: "Create odd/even headers"
+            type: create
+            description: "Create document with different odd/even page headers"
+            difficulty: hard
+          - id: hdr_006
+            name: "Edit existing header"
+            type: edit
+            description: "Modify header content in existing document"
+            difficulty: medium
+          - id: hdr_007
+            name: "Add logo to header"
+            type: edit
+            description: "Insert image in document header"
+            difficulty: medium
+          - id: hdr_008
+            name: "Create section-specific headers"
+            type: create
+            description: "Create different headers for different sections"
+            difficulty: hard
+          - id: hdr_009
+            name: "Extract footer content"
+            type: extract
+            description: "Extract all footer text including page numbers"
+            difficulty: medium
+          - id: hdr_010
+            name: "Remove all headers and footers"
+            type: edit
+            description: "Clear all header and footer content"
+            difficulty: medium
+
+      - id: page_layout
+        name: "Page Layout"
+        description: "Margins, orientation, and page size"
+        tasks:
+          - id: lay_001
+            name: "Create document with custom margins"
+            type: create
+            description: "Create DOCX with 1-inch margins all around"
+            difficulty: easy
+          - id: lay_002
+            name: "Create landscape document"
+            type: create
+            description: "Create DOCX in landscape orientation"
+            difficulty: easy
+          - id: lay_003
+            name: "Extract page dimensions"
+            type: extract
+            description: "Extract page size and margins"
+            difficulty: easy
+          - id: lay_004
+            name: "Change page size"
+            type: edit
+            description: "Change document from Letter to A4"
+            difficulty: medium
+          - id: lay_005
+            name: "Create mixed orientation document"
+            type: create
+            description: "Create document with both portrait and landscape pages"
+            difficulty: hard
+          - id: lay_006
+            name: "Set gutter margin"
+            type: edit
+            description: "Add gutter margin for binding"
+            difficulty: medium
+          - id: lay_007
+            name: "Create two-column layout"
+            type: create
+            description: "Create document with two-column text layout"
+            difficulty: medium
+          - id: lay_008
+            name: "Analyze page layout"
+            type: analyze
+            description: "Report all unique page layouts in document"
+            difficulty: medium
+          - id: lay_009
+            name: "Set mirror margins"
+            type: edit
+            description: "Configure mirror margins for book layout"
+            difficulty: hard
+          - id: lay_010
+            name: "Create legal size document"
+            type: create
+            description: "Create document on legal paper size"
+            difficulty: easy
+
+      - id: text_boxes
+        name: "Text Boxes"
+        description: "Positioned text containers"
+        tasks:
+          - id: txb_001
+            name: "Create document with text box"
+            type: create
+            description: "Create DOCX with a positioned text box"
+            difficulty: medium
+          - id: txb_002
+            name: "Extract text box content"
+            type: extract
+            description: "Extract all text from text boxes"
+            difficulty: medium
+          - id: txb_003
+            name: "Create sidebar text box"
+            type: create
+            description: "Create margin sidebar using text box"
+            difficulty: hard
+          - id: txb_004
+            name: "Link text boxes"
+            type: edit
+            description: "Link two text boxes for text flow"
+            difficulty: expert
+          - id: txb_005
+            name: "Extract text box positions"
+            type: extract
+            description: "Get position and size of all text boxes"
+            difficulty: hard
+          - id: txb_006
+            name: "Edit text box content"
+            type: edit
+            description: "Modify text within a text box"
+            difficulty: medium
+          - id: txb_007
+            name: "Style text box border"
+            type: edit
+            description: "Change text box border color and width"
+            difficulty: medium
+          - id: txb_008
+            name: "Create callout text box"
+            type: create
+            description: "Create callout/quote text box"
+            difficulty: medium
+          - id: txb_009
+            name: "Count text boxes"
+            type: analyze
+            description: "Count total text boxes in document"
+            difficulty: easy
+          - id: txb_010
+            name: "Convert text box to inline"
+            type: edit
+            description: "Convert floating text box to inline text"
+            difficulty: hard
+
+      - id: watermarks
+        name: "Watermarks & Backgrounds"
+        description: "Text and image watermarks, page backgrounds and borders"
+        tasks:
+          - id: wtm_001
+            name: "Add text watermark"
+            type: edit
+            description: "Add a diagonal 'DRAFT' text watermark to document"
+            difficulty: medium
+          - id: wtm_002
+            name: "Add CONFIDENTIAL watermark"
+            type: edit
+            description: "Add 'CONFIDENTIAL' watermark to all pages"
+            difficulty: medium
+          - id: wtm_003
+            name: "Add image watermark"
+            type: edit
+            description: "Add a company logo as a watermark"
+            difficulty: hard
+          - id: wtm_004
+            name: "Extract watermark text"
+            type: extract
+            description: "Extract the watermark text from a document"
+            difficulty: medium
+          - id: wtm_005
+            name: "Remove watermark"
+            type: edit
+            description: "Remove existing watermark from document"
+            difficulty: medium
+          - id: wtm_006
+            name: "Add page background color"
+            type: edit
+            description: "Set a light blue background color for all pages"
+            difficulty: medium
+          - id: wtm_007
+            name: "Add page border"
+            type: edit
+            description: "Add decorative border around all pages"
+            difficulty: hard
+          - id: wtm_008
+            name: "Create custom watermark"
+            type: create
+            description: "Create document with custom angled watermark text"
+            difficulty: hard
+          - id: wtm_009
+            name: "Detect watermark presence"
+            type: analyze
+            description: "Check if document contains any watermark"
+            difficulty: medium
+          - id: wtm_010
+            name: "Add section-specific watermark"
+            type: edit
+            description: "Add different watermarks to different sections"
+            difficulty: expert
+
+  # ===========================================================================
+  # CATEGORY 5: TABLES & DATA
+  # ===========================================================================
+  - id: tables
+    name: "Tables & Data"
+    description: "Tasks involving tabular data and table formatting"
+
+    subcategories:
+      - id: simple_tables
+        name: "Simple Tables"
+        description: "Basic grid tables without complex formatting"
+        tasks:
+          - id: tbl_001
+            name: "Create simple table"
+            type: create
+            description: "Create DOCX with a 3x4 table"
+            difficulty: easy
+          - id: tbl_002
+            name: "Extract table to CSV"
+            type: extract
+            description: "Convert table to CSV format"
+            difficulty: easy
+          - id: tbl_003
+            name: "Extract table to JSON"
+            type: extract
+            description: "Convert table to JSON with headers as keys"
+            difficulty: easy
+          - id: tbl_004
+            name: "Count tables"
+            type: analyze
+            description: "Count number of tables in document"
+            difficulty: easy
+          - id: tbl_005
+            name: "Add row to table"
+            type: edit
+            description: "Append a new row to existing table"
+            difficulty: medium
+          - id: tbl_006
+            name: "Add column to table"
+            type: edit
+            description: "Add a new column to existing table"
+            difficulty: medium
+          - id: tbl_007
+            name: "Delete table row"
+            type: edit
+            description: "Remove a specific row from table"
+            difficulty: medium
+          - id: tbl_008
+            name: "Extract table headers"
+            type: extract
+            description: "Extract first row as column headers"
+            difficulty: easy
+          - id: tbl_009
+            name: "Create table from CSV"
+            type: create
+            description: "Create document with table from CSV data"
+            difficulty: medium
+          - id: tbl_010
+            name: "Sort table by column"
+            type: edit
+            description: "Sort table rows by specified column"
+            difficulty: hard
+
+      - id: complex_tables
+        name: "Complex Tables"
+        description: "Tables with merged cells, nesting, and complex structures"
+        tasks:
+          - id: ctx_001
+            name: "Create table with merged cells"
+            type: create
+            description: "Create table with horizontally merged header cells"
+            difficulty: medium
+          - id: ctx_002
+            name: "Extract table with merged cells"
+            type: extract
+            description: "Parse table preserving merged cell information"
+            difficulty: hard
+          - id: ctx_003
+            name: "Create vertically merged cells"
+            type: create
+            description: "Create table with vertically merged cells"
+            difficulty: medium
+          - id: ctx_004
+            name: "Extract nested table"
+            type: extract
+            description: "Extract data from table within table"
+            difficulty: hard
+          - id: ctx_005
+            name: "Create nested table"
+            type: create
+            description: "Create table with another table in a cell"
+            difficulty: hard
+          - id: ctx_006
+            name: "Merge cells"
+            type: edit
+            description: "Merge specified cells in existing table"
+            difficulty: hard
+          - id: ctx_007
+            name: "Split merged cells"
+            type: edit
+            description: "Unmerge previously merged cells"
+            difficulty: hard
+          - id: ctx_008
+            name: "Identify merged cell spans"
+            type: analyze
+            description: "Report all merged cell ranges in table"
+            difficulty: hard
+          - id: ctx_009
+            name: "Create calendar layout table"
+            type: create
+            description: "Create monthly calendar using complex table"
+            difficulty: hard
+          - id: ctx_010
+            name: "Flatten nested tables"
+            type: convert
+            description: "Convert nested tables to single flat table"
+            difficulty: expert
+
+      - id: table_styles
+        name: "Table Styles"
+        description: "Table formatting and visual styles"
+        tasks:
+          - id: tst_001
+            name: "Apply table style"
+            type: edit
+            description: "Apply a built-in table style"
+            difficulty: medium
+          - id: tst_002
+            name: "Create banded rows table"
+            type: create
+            description: "Create table with alternating row colors"
+            difficulty: medium
+          - id: tst_003
+            name: "Style header row"
+            type: edit
+            description: "Apply bold and background color to header row"
+            difficulty: medium
+          - id: tst_004
+            name: "Extract table style"
+            type: extract
+            description: "Identify the style applied to a table"
+            difficulty: medium
+          - id: tst_005
+            name: "Set column widths"
+            type: edit
+            description: "Set specific widths for table columns"
+            difficulty: medium
+          - id: tst_006
+            name: "Add table borders"
+            type: edit
+            description: "Add or modify table border styles"
+            difficulty: medium
+          - id: tst_007
+            name: "Remove table borders"
+            type: edit
+            description: "Create borderless table"
+            difficulty: medium
+          - id: tst_008
+            name: "Create total row"
+            type: edit
+            description: "Add styled total row to table"
+            difficulty: hard
+          - id: tst_009
+            name: "Set cell padding"
+            type: edit
+            description: "Adjust cell padding/margins in table"
+            difficulty: medium
+          - id: tst_010
+            name: "Create custom table style"
+            type: create
+            description: "Define and apply custom table style"
+            difficulty: expert
+
+  # ===========================================================================
+  # CATEGORY 6: FORMS & TEMPLATES
+  # ===========================================================================
+  - id: forms
+    name: "Forms & Templates"
+    description: "Tasks involving fillable forms and document templates"
+
+    subcategories:
+      - id: content_controls
+        name: "Content Controls"
+        description: "Modern Word content controls for forms"
+        tasks:
+          - id: ctl_001
+            name: "Create plain text control"
+            type: create
+            description: "Create document with plain text input field"
+            difficulty: medium
+          - id: ctl_002
+            name: "Create dropdown control"
+            type: create
+            description: "Create document with dropdown selection"
+            difficulty: medium
+          - id: ctl_003
+            name: "Create checkbox control"
+            type: create
+            description: "Create document with checkbox fields"
+            difficulty: medium
+          - id: ctl_004
+            name: "Extract form schema"
+            type: extract
+            description: "Extract all form fields with types and options"
+            difficulty: hard
+          - id: ctl_005
+            name: "Fill form fields"
+            type: edit
+            description: "Populate content controls with provided values"
+            difficulty: hard
+          - id: ctl_006
+            name: "Create date picker control"
+            type: create
+            description: "Create document with date selection field"
+            difficulty: medium
+          - id: ctl_007
+            name: "Extract form values"
+            type: extract
+            description: "Extract current values from all form fields"
+            difficulty: medium
+          - id: ctl_008
+            name: "Create rich text control"
+            type: create
+            description: "Create document with rich text input area"
+            difficulty: medium
+          - id: ctl_009
+            name: "Set control properties"
+            type: edit
+            description: "Set title, tag, and placeholder for controls"
+            difficulty: hard
+          - id: ctl_010
+            name: "Create repeating section"
+            type: create
+            description: "Create form with repeating section control"
+            difficulty: expert
+
+      - id: legacy_forms
+        name: "Legacy Form Fields"
+        description: "Traditional Word form fields"
+        tasks:
+          - id: lgf_001
+            name: "Create legacy text field"
+            type: create
+            description: "Create document with legacy text form field"
+            difficulty: medium
+          - id: lgf_002
+            name: "Create legacy checkbox"
+            type: create
+            description: "Create document with legacy checkbox field"
+            difficulty: medium
+          - id: lgf_003
+            name: "Create legacy dropdown"
+            type: create
+            description: "Create document with legacy dropdown field"
+            difficulty: medium
+          - id: lgf_004
+            name: "Extract legacy form fields"
+            type: extract
+            description: "List all legacy form fields in document"
+            difficulty: hard
+          - id: lgf_005
+            name: "Fill legacy form"
+            type: edit
+            description: "Populate legacy form fields with values"
+            difficulty: hard
+          - id: lgf_006
+            name: "Protect form"
+            type: edit
+            description: "Enable form protection for filling"
+            difficulty: hard
+          - id: lgf_007
+            name: "Extract checkbox states"
+            type: extract
+            description: "Get checked/unchecked state of all checkboxes"
+            difficulty: medium
+          - id: lgf_008
+            name: "Set field max length"
+            type: edit
+            description: "Set maximum length for text form field"
+            difficulty: hard
+          - id: lgf_009
+            name: "Convert legacy to content controls"
+            type: convert
+            description: "Upgrade legacy fields to content controls"
+            difficulty: expert
+          - id: lgf_010
+            name: "Calculate form field"
+            type: edit
+            description: "Add calculation to form field"
+            difficulty: expert
+
+      - id: templates
+        name: "Templates & Placeholders"
+        description: "Document templates with placeholder text"
+        tasks:
+          - id: tpl_001
+            name: "Identify placeholders"
+            type: extract
+            description: "Find all «PLACEHOLDER» style text in document"
+            difficulty: easy
+          - id: tpl_002
+            name: "Replace placeholders"
+            type: edit
+            description: "Replace placeholders with provided values"
+            difficulty: medium
+          - id: tpl_003
+            name: "Create template document"
+            type: create
+            description: "Create a reusable template with placeholders"
+            difficulty: medium
+          - id: tpl_004
+            name: "Extract template schema"
+            type: extract
+            description: "List all unique placeholders in template"
+            difficulty: medium
+          - id: tpl_005
+            name: "Populate template"
+            type: edit
+            description: "Fill template with data from JSON"
+            difficulty: hard
+          - id: tpl_006
+            name: "Create mail merge template"
+            type: create
+            description: "Create template with merge fields"
+            difficulty: hard
+          - id: tpl_007
+            name: "Validate template filling"
+            type: validate
+            description: "Check all placeholders were replaced"
+            difficulty: medium
+          - id: tpl_008
+            name: "Create conditional template"
+            type: create
+            description: "Create template with conditional sections"
+            difficulty: expert
+          - id: tpl_009
+            name: "Extract merge fields"
+            type: extract
+            description: "List all mail merge fields in document"
+            difficulty: hard
+          - id: tpl_010
+            name: "Generate multiple documents"
+            type: create
+            description: "Generate documents for multiple data records"
+            difficulty: hard
+
+  # ===========================================================================
+  # CATEGORY 7: COLLABORATION & METADATA
+  # ===========================================================================
+  - id: collaboration
+    name: "Collaboration & Metadata"
+    description: "Tasks involving comments, track changes, and document properties"
+
+    subcategories:
+      - id: comments
+        name: "Comments"
+        description: "Document comments and annotations"
+        tasks:
+          - id: cmt_001
+            name: "Create document with comments"
+            type: create
+            description: "Create DOCX with inline comments"
+            difficulty: medium
+          - id: cmt_002
+            name: "Extract all comments"
+            type: extract
+            description: "Extract comments with their anchored text"
+            difficulty: medium
+          - id: cmt_003
+            name: "Add comment to existing document"
+            type: edit
+            description: "Insert comment at specified location"
+            difficulty: medium
+          - id: cmt_004
+            name: "Delete all comments"
+            type: edit
+            description: "Remove all comments from document"
+            difficulty: medium
+          - id: cmt_005
+            name: "Count comments"
+            type: analyze
+            description: "Count total comments in document"
+            difficulty: easy
+          - id: cmt_006
+            name: "Extract comment authors"
+            type: extract
+            description: "List all comment authors with their comments"
+            difficulty: medium
+          - id: cmt_007
+            name: "Create threaded comments"
+            type: create
+            description: "Create comments with replies"
+            difficulty: hard
+          - id: cmt_008
+            name: "Extract comment threads"
+            type: extract
+            description: "Extract comments with their reply threads"
+            difficulty: hard
+          - id: cmt_009
+            name: "Resolve comments"
+            type: edit
+            description: "Mark comments as resolved"
+            difficulty: hard
+          - id: cmt_010
+            name: "Filter comments by author"
+            type: extract
+            description: "Extract only comments from specific author"
+            difficulty: medium
+
+      - id: track_changes
+        name: "Track Changes"
+        description: "Revision tracking and change management"
+        tasks:
+          - id: trk_001
+            name: "Enable track changes"
+            type: edit
+            description: "Turn on track changes in document"
+            difficulty: medium
+          - id: trk_002
+            name: "Extract all changes"
+            type: extract
+            description: "List all tracked insertions and deletions"
+            difficulty: hard
+          - id: trk_003
+            name: "Accept all changes"
+            type: edit
+            description: "Accept all tracked changes in document"
+            difficulty: medium
+          - id: trk_004
+            name: "Reject all changes"
+            type: edit
+            description: "Reject all tracked changes in document"
+            difficulty: medium
+          - id: trk_005
+            name: "Summarize changes"
+            type: analyze
+            description: "Provide summary of all tracked changes"
+            difficulty: hard
+          - id: trk_006
+            name: "Extract original version"
+            type: extract
+            description: "Reconstruct document before changes"
+            difficulty: hard
+          - id: trk_007
+            name: "Extract final version"
+            type: extract
+            description: "Get document with all changes accepted"
+            difficulty: hard
+          - id: trk_008
+            name: "Count changes by type"
+            type: analyze
+            description: "Count insertions, deletions, formatting changes"
+            difficulty: hard
+          - id: trk_009
+            name: "Filter changes by author"
+            type: extract
+            description: "Extract changes made by specific author"
+            difficulty: hard
+          - id: trk_010
+            name: "Create redline comparison"
+            type: analyze
+            description: "Compare two versions and show differences"
+            difficulty: expert
+
+      - id: metadata
+        name: "Document Properties"
+        description: "Document metadata and properties"
+        tasks:
+          - id: met_001
+            name: "Extract core properties"
+            type: extract
+            description: "Extract title, author, subject, keywords"
+            difficulty: easy
+          - id: met_002
+            name: "Set document title"
+            type: edit
+            description: "Set the document title property"
+            difficulty: easy
+          - id: met_003
+            name: "Set document author"
+            type: edit
+            description: "Set the document author property"
+            difficulty: easy
+          - id: met_004
+            name: "Extract all metadata"
+            type: extract
+            description: "Extract all document properties including custom"
+            difficulty: medium
+          - id: met_005
+            name: "Add custom property"
+            type: edit
+            description: "Add a custom document property"
+            difficulty: medium
+          - id: met_006
+            name: "Extract creation date"
+            type: extract
+            description: "Get document creation timestamp"
+            difficulty: easy
+          - id: met_007
+            name: "Extract modification date"
+            type: extract
+            description: "Get last modification timestamp"
+            difficulty: easy
+          - id: met_008
+            name: "Clear all metadata"
+            type: edit
+            description: "Remove all document properties"
+            difficulty: medium
+          - id: met_009
+            name: "Set keywords"
+            type: edit
+            description: "Add keywords/tags to document"
+            difficulty: easy
+          - id: met_010
+            name: "Extract document statistics"
+            type: extract
+            description: "Get word count, page count, character count"
+            difficulty: medium
+
+      - id: protection
+        name: "Security & Protection"
+        description: "Document protection, passwords, and digital signatures"
+        tasks:
+          - id: prt_001
+            name: "Protect document for editing"
+            type: edit
+            description: "Restrict document to read-only with password"
+            difficulty: hard
+          - id: prt_002
+            name: "Allow only comments"
+            type: edit
+            description: "Protect document allowing only comments"
+            difficulty: hard
+          - id: prt_003
+            name: "Allow only form filling"
+            type: edit
+            description: "Protect document allowing only form field editing"
+            difficulty: hard
+          - id: prt_004
+            name: "Remove document protection"
+            type: edit
+            description: "Remove editing restrictions from document"
+            difficulty: hard
+          - id: prt_005
+            name: "Detect protection status"
+            type: analyze
+            description: "Check if document has editing restrictions"
+            difficulty: medium
+          - id: prt_006
+            name: "Mark as final"
+            type: edit
+            description: "Mark document as final to discourage editing"
+            difficulty: easy
+          - id: prt_007
+            name: "Extract protection type"
+            type: extract
+            description: "Identify what type of protection is applied"
+            difficulty: medium
+          - id: prt_008
+            name: "Add digital signature line"
+            type: edit
+            description: "Insert a signature line placeholder"
+            difficulty: hard
+          - id: prt_009
+            name: "Protect specific sections"
+            type: edit
+            description: "Allow editing only in specific document sections"
+            difficulty: expert
+          - id: prt_010
+            name: "Hide text from display"
+            type: edit
+            description: "Apply hidden text formatting to sensitive content"
+            difficulty: medium
+
+      - id: comparison
+        name: "Document Comparison"
+        description: "Comparing and merging multiple document versions"
+        tasks:
+          - id: cmp_001
+            name: "Compare two documents"
+            type: analyze
+            description: "Generate comparison showing differences between two DOCX files"
+            difficulty: hard
+          - id: cmp_002
+            name: "Merge two documents"
+            type: edit
+            description: "Combine content from two documents into one"
+            difficulty: hard
+          - id: cmp_003
+            name: "Append document"
+            type: edit
+            description: "Append one document to the end of another"
+            difficulty: medium
+          - id: cmp_004
+            name: "Split document by sections"
+            type: edit
+            description: "Split document into separate files by section breaks"
+            difficulty: hard
+          - id: cmp_005
+            name: "Split document by headings"
+            type: edit
+            description: "Split document into separate files by Heading 1"
+            difficulty: hard
+          - id: cmp_006
+            name: "Extract differences summary"
+            type: extract
+            description: "List all differences between two document versions"
+            difficulty: hard
+          - id: cmp_007
+            name: "Merge tracked changes"
+            type: edit
+            description: "Combine tracked changes from multiple reviewers"
+            difficulty: expert
+          - id: cmp_008
+            name: "Create master document"
+            type: create
+            description: "Create master document linking to subdocuments"
+            difficulty: expert
+          - id: cmp_009
+            name: "Extract common content"
+            type: extract
+            description: "Find content that exists in both documents"
+            difficulty: hard
+          - id: cmp_010
+            name: "Generate change report"
+            type: analyze
+            description: "Create detailed report of changes between versions"
+            difficulty: hard
+
+  # ===========================================================================
+  # CATEGORY 8: EMBEDDED & LINKED CONTENT
+  # ===========================================================================
+  - id: embedded
+    name: "Embedded & Linked Content"
+    description: "Tasks involving OLE objects and external content"
+
+    subcategories:
+      - id: ole_objects
+        name: "OLE Objects"
+        description: "Embedded Excel, PowerPoint, and other objects"
+        tasks:
+          - id: ole_001
+            name: "Identify embedded objects"
+            type: analyze
+            description: "List all embedded objects with their types"
+            difficulty: hard
+          - id: ole_002
+            name: "Extract embedded Excel"
+            type: extract
+            description: "Extract data from embedded Excel spreadsheet"
+            difficulty: hard
+          - id: ole_003
+            name: "Count embedded objects"
+            type: analyze
+            description: "Count embedded objects by type"
+            difficulty: medium
+          - id: ole_004
+            name: "Create document with embedded Excel"
+            type: create
+            description: "Embed an Excel spreadsheet in document"
+            difficulty: hard
+          - id: ole_005
+            name: "Extract embedded PDF"
+            type: extract
+            description: "Extract embedded PDF file"
+            difficulty: hard
+          - id: ole_006
+            name: "Create document with embedded chart"
+            type: create
+            description: "Embed an Excel chart in document"
+            difficulty: hard
+          - id: ole_007
+            name: "Update embedded object"
+            type: edit
+            description: "Update data in embedded Excel"
+            difficulty: expert
+          - id: ole_008
+            name: "Convert embedded to image"
+            type: convert
+            description: "Convert OLE object to static image"
+            difficulty: hard
+          - id: ole_009
+            name: "Extract all embedded files"
+            type: extract
+            description: "Save all embedded objects as separate files"
+            difficulty: hard
+          - id: ole_010
+            name: "Embed file as icon"
+            type: create
+            description: "Embed file displayed as icon"
+            difficulty: hard
+
+      - id: linked_content
+        name: "Linked Content"
+        description: "Externally linked files and references"
+        tasks:
+          - id: lnc_001
+            name: "Identify external links"
+            type: analyze
+            description: "List all externally linked files"
+            difficulty: medium
+          - id: lnc_002
+            name: "Create linked image"
+            type: create
+            description: "Insert image as linked rather than embedded"
+            difficulty: hard
+          - id: lnc_003
+            name: "Break all links"
+            type: edit
+            description: "Convert linked content to embedded"
+            difficulty: hard
+          - id: lnc_004
+            name: "Update linked content"
+            type: edit
+            description: "Refresh all linked content"
+            difficulty: hard
+          - id: lnc_005
+            name: "Extract link targets"
+            type: extract
+            description: "List file paths for all linked content"
+            difficulty: medium
+          - id: lnc_006
+            name: "Validate linked files"
+            type: validate
+            description: "Check if linked files exist"
+            difficulty: hard
+          - id: lnc_007
+            name: "Create linked Excel range"
+            type: create
+            description: "Link to specific Excel range"
+            difficulty: expert
+          - id: lnc_008
+            name: "Change link path"
+            type: edit
+            description: "Update path for linked content"
+            difficulty: hard
+          - id: lnc_009
+            name: "Convert embedded to linked"
+            type: convert
+            description: "Replace embedded object with link"
+            difficulty: expert
+          - id: lnc_010
+            name: "Extract dependency report"
+            type: analyze
+            description: "Generate report of all external dependencies"
+            difficulty: hard
+
+      - id: advanced
+        name: "Advanced Content"
+        description: "Custom XML, building blocks, macros, and advanced features"
+        tasks:
+          - id: adv_001
+            name: "Extract custom XML"
+            type: extract
+            description: "Extract custom XML parts from document"
+            difficulty: hard
+          - id: adv_002
+            name: "Add custom XML part"
+            type: edit
+            description: "Insert custom XML data into document"
+            difficulty: expert
+          - id: adv_003
+            name: "Detect macro presence"
+            type: analyze
+            description: "Check if document contains VBA macros (.docm)"
+            difficulty: medium
+          - id: adv_004
+            name: "Extract document parts"
+            type: extract
+            description: "List all parts in the DOCX package (ZIP structure)"
+            difficulty: medium
+          - id: adv_005
+            name: "Create Quick Part"
+            type: create
+            description: "Create a reusable Quick Part / Building Block"
+            difficulty: expert
+          - id: adv_006
+            name: "Extract glossary entries"
+            type: extract
+            description: "Extract AutoText / Building Block entries"
+            difficulty: hard
+          - id: adv_007
+            name: "Modify document.xml directly"
+            type: edit
+            description: "Make direct modifications to the XML structure"
+            difficulty: expert
+          - id: adv_008
+            name: "Add content type"
+            type: edit
+            description: "Register a new content type in [Content_Types].xml"
+            difficulty: expert
+          - id: adv_009
+            name: "Extract relationships"
+            type: extract
+            description: "List all relationships in document.xml.rels"
+            difficulty: hard
+          - id: adv_010
+            name: "Validate OOXML structure"
+            type: validate
+            description: "Validate document against OOXML schema"
+            difficulty: expert
+
+# ===========================================================================
+# METADATA & STATISTICS
+# ===========================================================================
+statistics:
+  total_categories: 8
+  total_subcategories: 31
+  total_tasks: 310
+  tasks_per_subcategory: 10
+  
+  difficulty_distribution:
+    easy: 47
+    medium: 130
+    hard: 110
+    expert: 23
+
+  task_type_distribution:
+    create: 80
+    extract: 85
+    edit: 95
+    analyze: 35
+    validate: 12
+    convert: 3
