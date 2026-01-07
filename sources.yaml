@@ -1,0 +1,723 @@
+# DOCX Harvester Data Sources Configuration
+# Edit this file to add/remove sources without modifying code
+
+# =============================================================================
+# RESEARCH REPOSITORIES (Dataverse API) - Most productive source!
+# Only verified working instances
+# =============================================================================
+dataverse:
+  # North America
+  - name: Harvard
+    url: https://dataverse.harvard.edu/api/search
+  - name: Borealis
+    url: https://borealisdata.ca/api/search
+  - name: ScholarsPortal
+    url: https://dataverse.scholarsportal.info/api/search
+  - name: JohnsHopkins
+    url: https://archive.data.jhu.edu/api/search
+  - name: Virginia
+    url: https://dataverse.lib.virginia.edu/api/search
+  - name: UCLA
+    url: https://dataverse.ucla.edu/api/search
+  - name: Yale
+    url: https://dataverse.yale.edu/api/search
+  - name: QDR
+    url: https://data.qdr.syr.edu/api/search
+  # Europe
+  - name: DataverseNL
+    url: https://dataverse.nl/api/search
+  - name: DataverseNO
+    url: https://dataverse.no/api/search
+  - name: SciencesPo
+    url: https://data.sciencespo.fr/api/search
+  - name: GESIS
+    url: https://data.gesis.org/sharing/api/search
+  - name: DANS
+    url: https://easy.dans.knaw.nl/api/search
+  # Asia-Pacific
+  - name: NTU
+    url: https://researchdata.ntu.edu.sg/api/search
+  - name: ADA
+    url: https://dataverse.ada.edu.au/api/search
+  - name: CUHK
+    url: https://researchdata.cuhk.edu.hk/api/search
+  # Latin America
+  - name: IBICT
+    url: https://repositoriopesquisas.ibict.br/api/search
+  - name: FIOCRUZ
+    url: https://dadosdepesquisa.fiocruz.br/api/search
+
+# =============================================================================
+# GOVERNMENT OPEN DATA PORTALS (CKAN API)
+# =============================================================================
+ckan:
+  # Europe
+  - name: UK
+    url: https://data.gov.uk/api/3/action/package_search
+  - name: IE
+    url: https://data.gov.ie/api/3/action/package_search
+  - name: NL
+    url: https://data.overheid.nl/api/3/action/package_search
+  - name: BE
+    url: https://data.gov.be/api/3/action/package_search
+  - name: AT
+    url: https://data.gv.at/katalog/api/3/action/package_search
+  - name: CH
+    url: https://opendata.swiss/api/3/action/package_search
+  - name: SE
+    url: https://oppnadata.se/api/3/action/package_search
+  - name: PT
+    url: https://dados.gov.pt/api/3/action/package_search
+  - name: IT
+    url: https://dati.gov.it/opendata/api/3/action/package_search
+  - name: UA
+    url: https://data.gov.ua/api/3/action/package_search
+  # Americas
+  - name: CA
+    url: https://open.canada.ca/data/api/3/action/package_search
+  - name: US
+    url: https://catalog.data.gov/api/3/action/package_search
+  - name: MX
+    url: https://datos.gob.mx/busca/api/3/action/package_search
+  - name: BR
+    url: https://dados.gov.br/api/3/action/package_search
+  - name: AR
+    url: https://datos.gob.ar/api/3/action/package_search
+  - name: CO
+    url: https://www.datos.gov.co/api/3/action/package_search
+  # Asia-Pacific
+  - name: AU
+    url: https://data.gov.au/api/3/action/package_search
+  - name: NZ
+    url: https://catalogue.data.govt.nz/api/3/action/package_search
+  - name: SG
+    url: https://data.gov.sg/api/3/action/package_search
+  - name: IN
+    url: https://data.gov.in/api/3/action/package_search
+  - name: PH
+    url: https://data.gov.ph/api/3/action/package_search
+  - name: TW
+    url: https://data.gov.tw/api/3/action/package_search
+
+# =============================================================================
+# INTERNATIONAL ORGANIZATIONS (CKAN-compatible)
+# =============================================================================
+international_orgs:
+  - name: WorldBank
+    url: https://datacatalog.worldbank.org/api/3/action/package_search
+    category: research
+  - name: FAO
+    url: https://data.apps.fao.org/catalog/api/3/action/package_search
+    category: research
+  - name: WHO
+    url: https://ghoapi.azureedge.net/api
+    category: research
+  - name: HDX
+    url: https://data.humdata.org/api/3/action/package_search
+    category: research
+
+# =============================================================================
+# OTHER RESEARCH REPOSITORIES
+# =============================================================================
+osf:
+  url: https://api.osf.io/v2/files/
+  search_terms:
+    - report.docx
+    - thesis.docx
+    - dissertation.docx
+    - paper.docx
+    - manuscript.docx
+    - protocol.docx
+    - questionnaire.docx
+    - survey.docx
+    - codebook.docx
+    - consent.docx
+    - instructions.docx
+    - guide.docx
+    - syllabus.docx
+    - assignment.docx
+    - lecture.docx
+    - notes.docx
+    - agenda.docx
+    - minutes.docx
+    - memo.docx
+    - letter.docx
+    - contract.docx
+    - agreement.docx
+    - policy.docx
+    - procedure.docx
+    # Business/Corporate terms
+    - proposal.docx
+    - presentation.docx
+    - whitepaper.docx
+    - case_study.docx
+    - executive_summary.docx
+    - business_plan.docx
+    - marketing.docx
+    - strategy.docx
+    - analysis.docx
+    - benchmark.docx
+
+figshare:
+  url: https://api.figshare.com/v2/articles
+
+zenodo:
+  url: https://zenodo.org/api/records
+
+eu_data:
+  url: https://data.europa.eu/api/hub/search/datasets
+
+# =============================================================================
+# THINK TANKS & POLICY INSTITUTES (Direct download sources)
+# =============================================================================
+think_tanks:
+  - name: WorldBank_Docs
+    url: https://documents.worldbank.org/en/publication/documents-reports
+    type: scrape
+  - name: IMF
+    url: https://www.imf.org/en/Publications
+    type: scrape
+  - name: OECD
+    url: https://www.oecd-ilibrary.org
+    type: scrape
+  - name: UN_Digital
+    url: https://digitallibrary.un.org
+    type: scrape
+
+# =============================================================================
+# CORPORATE/REGULATORY (SEC EDGAR for US company filings)
+# =============================================================================
+sec_edgar:
+  url: https://efts.sec.gov/LATEST/search-index
+  filing_types:
+    - 10-K
+    - 10-Q
+    - 8-K
+    - DEF 14A
+  # Note: SEC filings often contain DOCX exhibits
+
+# =============================================================================
+# ACADEMIC PREPRINT SERVERS
+# =============================================================================
+preprints:
+  - name: SSRN
+    url: https://papers.ssrn.com
+    type: scrape
+  - name: RePEc
+    url: https://ideas.repec.org
+    type: scrape
+
+# =============================================================================
+# DRYAD DATA REPOSITORY
+# =============================================================================
+dryad:
+  url: https://datadryad.org/api/v2/datasets
+
+# =============================================================================
+# MENDELEY DATA
+# =============================================================================
+mendeley:
+  url: https://data.mendeley.com/api/research/articles
+
+# =============================================================================
+# LEGAL & COURTS
+# =============================================================================
+legal:
+  - name: CourtListener
+    url: https://www.courtlistener.com/api/rest/v3/
+    type: rest
+    category: other
+  - name: EUR_Lex
+    url: https://eur-lex.europa.eu/eurlex-ws/rest
+    type: rest
+    category: other
+  - name: PACER
+    url: https://pacer.uscourts.gov
+    type: scrape
+    category: other
+  - name: CaseLaw_Access
+    url: https://api.case.law/v1/
+    type: rest
+    category: other
+
+# =============================================================================
+# PATENTS & INTELLECTUAL PROPERTY
+# =============================================================================
+patents:
+  - name: USPTO
+    url: https://developer.uspto.gov/api-catalog
+    type: rest
+    category: other
+  - name: EPO_OPS
+    url: https://ops.epo.org/rest-services/
+    type: rest
+    category: other
+  - name: WIPO
+    url: https://patentscope.wipo.int/search/en/search.jsf
+    type: scrape
+    category: other
+
+# =============================================================================
+# MEDICAL & HEALTH
+# =============================================================================
+medical:
+  - name: ClinicalTrials
+    url: https://clinicaltrials.gov/api/v2/studies
+    type: rest
+    category: research
+  - name: FDA_Drugs
+    url: https://api.fda.gov/drug/
+    type: rest
+    category: research
+  - name: FDA_Devices
+    url: https://api.fda.gov/device/
+    type: rest
+    category: research
+  - name: PubMed_Central
+    url: https://www.ncbi.nlm.nih.gov/pmc/oai/oai.cgi
+    type: oai_pmh
+    category: research
+  - name: EMA
+    url: https://www.ema.europa.eu/en/medicines
+    type: scrape
+    category: research
+  - name: NIH_Reporter
+    url: https://api.reporter.nih.gov/v2/
+    type: rest
+    category: research
+
+# =============================================================================
+# FINANCIAL REGULATORS
+# =============================================================================
+financial_regulators:
+  - name: Federal_Reserve
+    url: https://www.federalreserve.gov/publications.htm
+    type: scrape
+    category: other
+  - name: ECB
+    url: https://www.ecb.europa.eu/pub/html/index.en.html
+    type: scrape
+    category: other
+  - name: FDIC
+    url: https://www.fdic.gov/resources/publications/
+    type: scrape
+    category: other
+  - name: OCC
+    url: https://www.occ.treas.gov/publications-and-resources/
+    type: scrape
+    category: other
+  - name: CFPB
+    url: https://www.consumerfinance.gov/data-research/
+    type: scrape
+    category: other
+  - name: FINRA
+    url: https://www.finra.org/rules-guidance
+    type: scrape
+    category: other
+  - name: CFTC
+    url: https://www.cftc.gov/LawRegulation/
+    type: scrape
+    category: other
+
+# =============================================================================
+# US FEDERAL AGENCIES
+# =============================================================================
+us_federal:
+  - name: EPA
+    url: https://www.epa.gov/environmental-topics
+    type: scrape
+    category: government
+  - name: DOE
+    url: https://www.energy.gov/publications
+    type: scrape
+    category: government
+  - name: DOT
+    url: https://www.transportation.gov/resources
+    type: scrape
+    category: government
+  - name: HUD
+    url: https://www.hud.gov/program_offices/policy_development_and_research
+    type: scrape
+    category: government
+  - name: USDA
+    url: https://www.usda.gov/media/reports
+    type: scrape
+    category: government
+  - name: NASA_NTRS
+    url: https://ntrs.nasa.gov/api/
+    type: rest
+    category: government
+  - name: NIST
+    url: https://www.nist.gov/publications
+    type: scrape
+    category: government
+  - name: GAO
+    url: https://www.gao.gov/api/
+    type: rest
+    category: government
+  - name: CBO
+    url: https://www.cbo.gov/publications
+    type: scrape
+    category: government
+  - name: FCC
+    url: https://www.fcc.gov/proceedings-actions
+    type: scrape
+    category: government
+  - name: Census
+    url: https://www.census.gov/data/tables.html
+    type: scrape
+    category: government
+  - name: BLS
+    url: https://www.bls.gov/publications/
+    type: scrape
+    category: government
+  - name: BEA
+    url: https://www.bea.gov/data/
+    type: scrape
+    category: government
+
+# =============================================================================
+# ENERGY & ENVIRONMENT
+# =============================================================================
+energy_environment:
+  - name: IEA
+    url: https://www.iea.org/publications
+    type: scrape
+    category: research
+  - name: IRENA
+    url: https://www.irena.org/publications
+    type: scrape
+    category: research
+  - name: IPCC
+    url: https://www.ipcc.ch/reports/
+    type: scrape
+    category: research
+  - name: EIA
+    url: https://www.eia.gov/tools/
+    type: scrape
+    category: government
+
+# =============================================================================
+# TRADE & DEVELOPMENT ORGANIZATIONS
+# =============================================================================
+trade_development:
+  - name: WTO
+    url: https://docs.wto.org/
+    type: scrape
+    category: research
+  - name: UNCTAD
+    url: https://unctad.org/publications
+    type: scrape
+    category: research
+  - name: ILO
+    url: https://www.ilo.org/global/publications/lang--en/index.htm
+    type: scrape
+    category: research
+  - name: ADB
+    url: https://www.adb.org/publications
+    type: scrape
+    category: research
+  - name: AfDB
+    url: https://www.afdb.org/en/documents
+    type: scrape
+    category: research
+  - name: IADB
+    url: https://publications.iadb.org/en
+    type: scrape
+    category: research
+  - name: EBRD
+    url: https://www.ebrd.com/publications
+    type: scrape
+    category: research
+
+# =============================================================================
+# UNIVERSITY INSTITUTIONAL REPOSITORIES (DSpace/OAI-PMH)
+# =============================================================================
+institutional_repos:
+  - name: MIT_DSpace
+    url: https://dspace.mit.edu/oai/request
+    type: oai_pmh
+    category: research
+  - name: Caltech_CODA
+    url: https://authors.library.caltech.edu/cgi/oai2
+    type: oai_pmh
+    category: research
+  - name: Stanford_SDR
+    url: https://purl.stanford.edu/oai
+    type: oai_pmh
+    category: research
+  - name: Berkeley_eScholarship
+    url: https://escholarship.org/oai
+    type: oai_pmh
+    category: research
+  - name: Columbia_Academic
+    url: https://academiccommons.columbia.edu/oai
+    type: oai_pmh
+    category: research
+  - name: Oxford_ORA
+    url: https://ora.ox.ac.uk/oai2
+    type: oai_pmh
+    category: research
+  - name: Cambridge_Apollo
+    url: https://www.repository.cam.ac.uk/oai/request
+    type: oai_pmh
+    category: research
+  - name: ETH_Zurich
+    url: https://www.research-collection.ethz.ch/oai/request
+    type: oai_pmh
+    category: research
+
+# =============================================================================
+# NATIONAL ARCHIVES
+# =============================================================================
+archives:
+  - name: NARA
+    url: https://catalog.archives.gov/api/v1/
+    type: rest
+    category: government
+  - name: UK_National_Archives
+    url: https://discovery.nationalarchives.gov.uk/API/
+    type: rest
+    category: government
+  - name: EU_Historical_Archives
+    url: https://archives.eui.eu/
+    type: scrape
+    category: government
+  - name: Library_of_Congress
+    url: https://www.loc.gov/apis/
+    type: rest
+    category: government
+
+# =============================================================================
+# STANDARDS BODIES
+# =============================================================================
+standards:
+  - name: NIST_Standards
+    url: https://www.nist.gov/standards
+    type: scrape
+    category: other
+  - name: W3C
+    url: https://www.w3.org/TR/
+    type: scrape
+    category: other
+  - name: IETF_RFCs
+    url: https://www.rfc-editor.org/rfc-index.html
+    type: scrape
+    category: other
+  - name: IEEE_Standards
+    url: https://standards.ieee.org/
+    type: scrape
+    category: other
+
+# =============================================================================
+# ADDITIONAL CKAN PORTALS (More countries)
+# =============================================================================
+ckan_extended:
+  # Europe
+  - name: ES
+    url: https://datos.gob.es/apidata/catalog/dataset
+    category: government
+  - name: FR
+    url: https://www.data.gouv.fr/api/1/datasets/
+    category: government
+  - name: PL
+    url: https://dane.gov.pl/api/3/action/package_search
+    category: government
+  - name: CZ
+    url: https://data.gov.cz/api/3/action/package_search
+    category: government
+  - name: NO
+    url: https://data.norge.no/api/3/action/package_search
+    category: government
+  - name: DK
+    url: https://portal.opendata.dk/api/3/action/package_search
+    category: government
+  - name: FI
+    url: https://www.avoindata.fi/api/3/action/package_search
+    category: government
+  - name: GR
+    url: https://data.gov.gr/api/v1/
+    category: government
+  - name: RO
+    url: https://data.gov.ro/api/3/action/package_search
+    category: government
+  - name: HU
+    url: https://opendata.hu/api/3/action/package_search
+    category: government
+  - name: SK
+    url: https://data.gov.sk/api/3/action/package_search
+    category: government
+  - name: SI
+    url: https://podatki.gov.si/api/3/action/package_search
+    category: government
+  - name: HR
+    url: https://data.gov.hr/api/3/action/package_search
+    category: government
+  - name: EE
+    url: https://opendata.riik.ee/api/3/action/package_search
+    category: government
+  - name: LT
+    url: https://data.gov.lt/api/3/action/package_search
+    category: government
+  - name: LV
+    url: https://data.gov.lv/api/3/action/package_search
+    category: government
+  # Africa
+  - name: ZA
+    url: https://africaopendata.org/api/3/action/package_search
+    category: government
+  - name: KE
+    url: https://opendata.go.ke/api/3/action/package_search
+    category: government
+  - name: GH
+    url: https://data.gov.gh/api/3/action/package_search
+    category: government
+  # Middle East
+  - name: IL
+    url: https://data.gov.il/api/3/action/package_search
+    category: government
+  - name: AE
+    url: https://bayanat.ae/api/3/action/package_search
+    category: government
+  # Asia
+  - name: JP
+    url: https://www.data.go.jp/api/3/action/package_search
+    category: government
+  - name: KR
+    url: https://www.data.go.kr/api/3/action/package_search
+    category: government
+  - name: ID
+    url: https://data.go.id/api/3/action/package_search
+    category: government
+  - name: MY
+    url: https://www.data.gov.my/api/3/action/package_search
+    category: government
+  - name: TH
+    url: https://data.go.th/api/3/action/package_search
+    category: government
+  # Latin America
+  - name: CL
+    url: https://datos.gob.cl/api/3/action/package_search
+    category: government
+  - name: PE
+    url: https://www.datosabiertos.gob.pe/api/3/action/package_search
+    category: government
+  - name: UY
+    url: https://catalogodatos.gub.uy/api/3/action/package_search
+    category: government
+  - name: EC
+    url: https://www.datosabiertos.gob.ec/api/3/action/package_search
+    category: government
+  - name: CR
+    url: https://datos.go.cr/api/3/action/package_search
+    category: government
+  - name: PA
+    url: https://www.datosabiertos.gob.pa/api/3/action/package_search
+    category: government
+
+# =============================================================================
+# CONSULTING FIRMS (Public Reports)
+# =============================================================================
+consulting:
+  - name: McKinsey_Insights
+    url: https://www.mckinsey.com/insights
+    type: scrape
+    category: other
+  - name: BCG_Publications
+    url: https://www.bcg.com/publications
+    type: scrape
+    category: other
+  - name: Deloitte_Insights
+    url: https://www2.deloitte.com/insights
+    type: scrape
+    category: other
+  - name: PwC_Publications
+    url: https://www.pwc.com/gx/en/publications.html
+    type: scrape
+    category: other
+  - name: EY_Insights
+    url: https://www.ey.com/en_gl/insights
+    type: scrape
+    category: other
+  - name: KPMG_Insights
+    url: https://kpmg.com/xx/en/home/insights.html
+    type: scrape
+    category: other
+  - name: Accenture_Research
+    url: https://www.accenture.com/us-en/insights/research-index
+    type: scrape
+    category: other
+
+# =============================================================================
+# MARKET RESEARCH & INDUSTRY REPORTS
+# =============================================================================
+market_research:
+  - name: Statista
+    url: https://www.statista.com/studies-and-reports/
+    type: scrape
+    category: other
+  - name: Gartner_Research
+    url: https://www.gartner.com/en/research
+    type: scrape
+    category: other
+  - name: Forrester
+    url: https://www.forrester.com/research/
+    type: scrape
+    category: other
+
+# =============================================================================
+# NONPROFIT & FOUNDATIONS
+# =============================================================================
+nonprofits:
+  - name: Gates_Foundation
+    url: https://www.gatesfoundation.org/ideas
+    type: scrape
+    category: other
+  - name: Ford_Foundation
+    url: https://www.fordfoundation.org/work/
+    type: scrape
+    category: other
+  - name: Rockefeller_Foundation
+    url: https://www.rockefellerfoundation.org/insights/
+    type: scrape
+    category: other
+  - name: Pew_Research
+    url: https://www.pewresearch.org/publications/
+    type: scrape
+    category: research
+  - name: Urban_Institute
+    url: https://www.urban.org/research
+    type: scrape
+    category: research
+  - name: Brookings
+    url: https://www.brookings.edu/research/
+    type: scrape
+    category: research
+  - name: RAND
+    url: https://www.rand.org/pubs.html
+    type: scrape
+    category: research
+  - name: Carnegie_Endowment
+    url: https://carnegieendowment.org/publications
+    type: scrape
+    category: research
+  - name: CFR
+    url: https://www.cfr.org/publications
+    type: scrape
+    category: research
+  - name: CSIS
+    url: https://www.csis.org/analysis
+    type: scrape
+    category: research
+  - name: Heritage
+    url: https://www.heritage.org/publications
+    type: scrape
+    category: research
+  - name: AEI
+    url: https://www.aei.org/research-products/
+    type: scrape
+    category: research
+  - name: Cato
+    url: https://www.cato.org/publications
+    type: scrape
+    category: research
